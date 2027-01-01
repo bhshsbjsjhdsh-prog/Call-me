@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>অ্যাপ ডাউনলোড</title>
+  <style>
+    :root{--bg:#08111f;--card:#101d31;--cyan:#25d6d0;--text:#f6fbff;--muted:#a8b7cc}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 20%,#172b48 0,#08111f 58%,#050a12 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+    .card{width:min(430px,100%);text-align:center;background:linear-gradient(145deg,rgba(20,39,66,.96),rgba(10,23,40,.96));border:1px solid rgba(164,210,240,.14);border-radius:28px;padding:38px 28px 30px;box-shadow:0 24px 70px rgba(0,0,0,.42)}
+    .icon{width:92px;height:92px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(135deg,#35ede1,#1ca5c7);display:grid;place-items:center;font-size:46px;box-shadow:0 12px 35px rgba(37,214,208,.25)}
+    h1{font-size:28px;margin:8px 0}.sub{color:var(--muted);margin:0 0 24px}.meta{display:flex;justify-content:center;gap:10px;margin-bottom:24px}.pill{font-size:13px;color:#c9d7e8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:8px 12px}
+    button{width:100%;border:0;border-radius:16px;padding:16px 20px;background:linear-gradient(135deg,#42e1d5,#20b7bb);color:#04131a;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 12px 28px rgba(32,183,187,.24)}button:disabled{cursor:wait;opacity:.82}
+    .progress{display:none;margin:18px 0 6px;text-align:left}.track{height:10px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#42e1d5,#6caeff);transition:width .25s}.status{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:9px}
+    .steps{margin:22px 0 0;text-align:left}.step{display:flex;align-items:center;gap:10px;color:#7f91a7;font-size:14px;padding:7px 0}.step.done{color:#d7fff9}.dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:12px}.step.done .dot{background:#2bd1c5;color:#06191b}.note{color:#91a2b7;font-size:12px;line-height:1.6;margin:18px 0 0}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon">⬇</div>
+    <h1>অ্যাপ ডাউনলোড</h1>
+    <p class="sub">নিরাপদ এবং দ্রুত ইনস্টল করুন</p>
+    <div class="meta"><span class="pill">APK</span><span class="pill">Android</span><span class="pill">বিনামূল্যে</span></div>
+    <button id="download" type="button">ডাউনলোড শুরু করুন</button>
+    <div class="progress" id="progress"><div class="track"><div class="bar" id="bar"></div></div><div class="status"><span id="status">প্রস্তুত হচ্ছে...</span><span id="percent">0%</span></div></div>
+    <div class="steps">
+      <div class="step" id="step1"><span class="dot">1</span><span>অ্যাপ ফাইল ডাউনলোড হচ্ছে</span></div>
+      <div class="step" id="step2"><span class="dot">2</span><span>ডাউনলোড সম্পন্ন</span></div>
+      <div class="step" id="step3"><span class="dot">3</span><span>APK খুলে ইনস্টল করুন</span></div>
+    </div>
+    <p class="note">ইনস্টলের সময় অজানা উৎস থেকে ইনস্টল করার অনুমতি দিন। Android নিরাপত্তার নিয়ম অনুযায়ী ইনস্টলেশনটি নিজে নিশ্চিত করতে হয়।</p>
+  </main>
+  <script>
+    const url='https://raw.githubusercontent.com/bhshsbjsjhdsh-prog/Call-me/main/free-sex-sample-20minute%20(1)%20(1).apk';
+    const button=document.getElementById('download'),progress=document.getElementById('progress'),bar=document.getElementById('bar'),percent=document.getElementById('percent'),status=document.getElementById('status');
+    async function download(){
+      button.disabled=true; button.textContent='ডাউনলোড হচ্ছে...'; progress.style.display='block';
+      document.getElementById('step1').classList.add('done');
+      try{
+        const response=await fetch(url); if(!response.ok) throw new Error('download failed');
+        const length=Number(response.headers.get('content-length'))||0,reader=response.body.getReader(); let received=0,chunks=[];
+        while(true){const {done,value}=await reader.read(); if(done)break; chunks.push(value);received+=value.length;if(length){const p=Math.round(received/length*100);bar.style.width=p+'%';percent.textContent=p+'%';status.textContent='ডাউনলোড হচ্ছে...';}}
+        bar.style.width='100%';percent.textContent='100%';status.textContent='ডাউনলোড সম্পন্ন';
+        document.getElementById('step2').classList.add('done');document.getElementById('step3').classList.add('done');
+        const blob=new Blob(chunks,{type:'application/vnd.android.package-archive'}),objectUrl=URL.createObjectURL(blob),a=document.createElement('a');a.href=objectUrl;a.download='free-sex-sample-20minute.apk';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+        button.disabled=false;button.textContent='আবার ডাউনলোড করুন';status.textContent='ডাউনলোড শুরু হয়েছে';
+      }catch(error){
+        status.textContent='ব্রাউজার ডাউনলোড খুলছে';bar.style.width='100%';percent.textContent='100%';const a=document.createElement('a');a.href=url;a.download='';document.body.appendChild(a);a.click();a.remove();button.disabled=false;button.textContent='আবার চেষ্টা করুন';
+      }
+    }
+    button.addEventListener('click',download);
+  </script>
+</body>
+</html>
